@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa's List — Classic Christmas Shopping Organizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Mountains+of+Christmas:wght@700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            festive: ['"Mountains of Christmas"', 'Playfair Display', 'serif'],
+          },
+          colors: {
+            pine: { 50:'#f2f7f4', 600:'#366851', 700:'#2b5341', 900:'#162d24', 950:'#0c1b15' },
+            cranberry: { 50:'#fdf2f2', 100:'#fce3e3', 200:'#f9cbcb', 600:'#a61c1d', 700:'#8a1516', 800:'#721415', 900:'#5e1314', 950:'#350809' },
+            gold: { 100:'#fbf3db', 400:'#eab308', 500:'#c59b27', 600:'#a37b18' },
+            cream: { 50:'#fbf7ee', 100:'#f4ecdc', 200:'#e6d8be' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-image: radial-gradient(rgba(166,28,29,.04) 1px,transparent 0), linear-gradient(to bottom,rgba(251,247,238,.96),rgba(244,236,220,.96));
+      background-size: 24px 24px, 100% 100%;
+    }
+    html.dark body {
+      background-image: radial-gradient(rgba(234,179,8,.05) 1px,transparent 0), linear-gradient(to bottom,#1e0b0c,#140708);
+      background-size: 24px 24px, 100% 100%;
+    }
+    .parchment-card { box-shadow: 0 2px 10px -2px rgba(94,19,20,.08), 0 1px 3px -1px rgba(0,0,0,.04); }
+    .status-pill { background: rgba(255,255,255,.75); color: #57534e; border: 1px solid #e6d8be; }
+    .status-pill:hover { background: #f4ecdc; color: #721415; }
+    .status-pill.active { background: #8a1516; color: #fbf7ee; border-color: #c59b27; box-shadow: 0 1px 3px rgba(138,21,22,.25); }
+    html.dark .status-pill { background: rgba(53,8,9,.7); color: #fde68a; border-color: #721415; }
+    html.dark .status-pill.active { background: #c59b27; color: #350809; border-color: #eab308; font-weight: 600; }
+    @media print {
+      body { background: #fff !important; background-image: none !important; color: #000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .recipient-card { break-inside: avoid; border: 1px solid #d1d5db !important; box-shadow: none !important; background: #fff !important; }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-3\.5{left:0.875rem}.right-2\.5{right:0.625rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.h-3{height:0.75rem}.max-h-\[85vh\]{max-height:85vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-px{width:1px}.w-3{width:0.75rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-cream-200\/80 > :not([hidden]) ~ :not([hidden]){border-color:rgb(230 216 190 / 0.8)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-b{border-bottom-width:1px}.border-dashed{border-style:dashed}.border-cranberry-200{--tw-border-opacity:1;border-color:rgb(249 203 203 / var(--tw-border-opacity, 1))}.border-cranberry-600{--tw-border-opacity:1;border-color:rgb(166 28 29 / var(--tw-border-opacity, 1))}.border-cranberry-800{--tw-border-opacity:1;border-color:rgb(114 20 21 / var(--tw-border-opacity, 1))}.border-cream-200{--tw-border-opacity:1;border-color:rgb(230 216 190 / var(--tw-border-opacity, 1))}.border-cream-200\/80{border-color:rgb(230 216 190 / 0.8)}.border-gold-400\/80{border-color:rgb(234 179 8 / 0.8)}.border-gold-500\/30{border-color:rgb(197 155 39 / 0.3)}.border-gold-500\/40{border-color:rgb(197 155 39 / 0.4)}.border-gold-500\/50{border-color:rgb(197 155 39 / 0.5)}.border-gold-500\/60{border-color:rgb(197 155 39 / 0.6)}.border-gold-500\/70{border-color:rgb(197 155 39 / 0.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-gold-500{--tw-border-opacity:1;border-color:rgb(197 155 39 / var(--tw-border-opacity, 1))}.border-pine-700{--tw-border-opacity:1;border-color:rgb(43 83 65 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.bg-cranberry-50\/70{background-color:rgb(253 242 242 / 0.7)}.bg-cranberry-700{--tw-bg-opacity:1;background-color:rgb(138 21 22 / var(--tw-bg-opacity, 1))}.bg-cranberry-950\/60{background-color:rgb(53 8 9 / 0.6)}.bg-cream-100{--tw-bg-opacity:1;background-color:rgb(244 236 220 / var(--tw-bg-opacity, 1))}.bg-cream-200{--tw-bg-opacity:1;background-color:rgb(230 216 190 / var(--tw-bg-opacity, 1))}.bg-cream-50{--tw-bg-opacity:1;background-color:rgb(251 247 238 / var(--tw-bg-opacity, 1))}.bg-cream-50\/95{background-color:rgb(251 247 238 / 0.95)}.bg-pine-600{--tw-bg-opacity:1;background-color:rgb(54 104 81 / var(--tw-bg-opacity, 1))}.bg-pine-700{--tw-bg-opacity:1;background-color:rgb(43 83 65 / var(--tw-bg-opacity, 1))}.bg-stone-950\/65{background-color:rgb(12 10 9 / 0.65)}.bg-stone-950\/85{background-color:rgb(12 10 9 / 0.85)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-amber-100\/60{background-color:rgb(254 243 199 / 0.6)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-cranberry-50{--tw-bg-opacity:1;background-color:rgb(253 242 242 / var(--tw-bg-opacity, 1))}.bg-cranberry-800{--tw-bg-opacity:1;background-color:rgb(114 20 21 / var(--tw-bg-opacity, 1))}.bg-cream-100\/85{background-color:rgb(244 236 220 / 0.85)}.bg-pine-50{--tw-bg-opacity:1;background-color:rgb(242 247 244 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cranberry-600{--tw-gradient-from:#a61c1d var(--tw-gradient-from-position);--tw-gradient-to:rgb(166 28 29 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cranberry-900{--tw-gradient-from:#5e1314 var(--tw-gradient-from-position);--tw-gradient-to:rgb(94 19 20 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-cranberry-800{--tw-gradient-to:rgb(114 20 21 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #721415 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cranberry-800{--tw-gradient-to:#721415 var(--tw-gradient-to-position)}.to-cranberry-900{--tw-gradient-to:#5e1314 var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pl-10{padding-left:2.5rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pl-8{padding-left:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-festive{font-family:"Mountains of Christmas", Playfair Display, serif}.font-serif{font-family:Playfair Display, serif}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-200\/85{color:rgb(253 230 138 / 0.85)}.text-cranberry-700{--tw-text-opacity:1;color:rgb(138 21 22 / var(--tw-text-opacity, 1))}.text-cranberry-800{--tw-text-opacity:1;color:rgb(114 20 21 / var(--tw-text-opacity, 1))}.text-cranberry-900{--tw-text-opacity:1;color:rgb(94 19 20 / var(--tw-text-opacity, 1))}.text-cream-100{--tw-text-opacity:1;color:rgb(244 236 220 / var(--tw-text-opacity, 1))}.text-cream-50{--tw-text-opacity:1;color:rgb(251 247 238 / var(--tw-text-opacity, 1))}.text-gold-400{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-pine-700{--tw-text-opacity:1;color:rgb(43 83 65 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-cranberry-950{--tw-text-opacity:1;color:rgb(53 8 9 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-cranberry-600:hover{--tw-bg-opacity:1;background-color:rgb(166 28 29 / var(--tw-bg-opacity, 1))}.hover\:bg-cranberry-700:hover{--tw-bg-opacity:1;background-color:rgb(138 21 22 / var(--tw-bg-opacity, 1))}.hover\:bg-cranberry-950:hover{--tw-bg-opacity:1;background-color:rgb(53 8 9 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-100\/65:hover{background-color:rgb(244 236 220 / 0.65)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-cranberry-700:hover{--tw-text-opacity:1;color:rgb(138 21 22 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-cranberry-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(166 28 29 / var(--tw-ring-opacity, 1))}.dark\:divide-cranberry-800\/70:is(.dark *) > :not([hidden]) ~ :not([hidden]){border-color:rgb(114 20 21 / 0.7)}.dark\:border-cranberry-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(114 20 21 / var(--tw-border-opacity, 1))}.dark\:border-cranberry-800\/80:is(.dark *){border-color:rgb(114 20 21 / 0.8)}.dark\:border-cranberry-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(94 19 20 / var(--tw-border-opacity, 1))}.dark\:border-amber-700\/70:is(.dark *){border-color:rgb(180 83 9 / 0.7)}.dark\:border-cranberry-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(138 21 22 / var(--tw-border-opacity, 1))}.dark\:border-gold-500\/50:is(.dark *){border-color:rgb(197 155 39 / 0.5)}.dark\:border-pine-700\/70:is(.dark *){border-color:rgb(43 83 65 / 0.7)}.dark\:border-sky-800\/60:is(.dark *){border-color:rgb(7 89 133 / 0.6)}.dark\:bg-cranberry-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(114 20 21 / var(--tw-bg-opacity, 1))}.dark\:bg-cranberry-900\/20:is(.dark *){background-color:rgb(94 19 20 / 0.2)}.dark\:bg-cranberry-900\/30:is(.dark *){background-color:rgb(94 19 20 / 0.3)}.dark\:bg-cranberry-900\/40:is(.dark *){background-color:rgb(94 19 20 / 0.4)}.dark\:bg-cranberry-900\/50:is(.dark *){background-color:rgb(94 19 20 / 0.5)}.dark\:bg-cranberry-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(53 8 9 / var(--tw-bg-opacity, 1))}.dark\:bg-gold-500:is(.dark *){--tw-bg-opacity:1;background-color:rgb(197 155 39 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-950\/70:is(.dark *){background-color:rgb(69 26 3 / 0.7)}.dark\:bg-cranberry-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(94 19 20 / var(--tw-bg-opacity, 1))}.dark\:bg-cranberry-900\/45:is(.dark *){background-color:rgb(94 19 20 / 0.45)}.dark\:bg-cranberry-900\/80:is(.dark *){background-color:rgb(94 19 20 / 0.8)}.dark\:bg-cranberry-950\/75:is(.dark *){background-color:rgb(53 8 9 / 0.75)}.dark\:bg-gold-500\/20:is(.dark *){background-color:rgb(197 155 39 / 0.2)}.dark\:bg-pine-950\/70:is(.dark *){background-color:rgb(12 27 21 / 0.7)}.dark\:bg-sky-950\/60:is(.dark *){background-color:rgb(8 47 73 / 0.6)}.dark\:bg-sky-950\/70:is(.dark *){background-color:rgb(8 47 73 / 0.7)}.dark\:text-amber-100:is(.dark *){--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.dark\:text-amber-100\/80:is(.dark *){color:rgb(254 243 199 / 0.8)}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-200\/60:is(.dark *){color:rgb(253 230 138 / 0.6)}.dark\:text-amber-200\/70:is(.dark *){color:rgb(253 230 138 / 0.7)}.dark\:text-amber-200\/80:is(.dark *){color:rgb(253 230 138 / 0.8)}.dark\:text-amber-50:is(.dark *){--tw-text-opacity:1;color:rgb(255 251 235 / var(--tw-text-opacity, 1))}.dark\:text-cranberry-200:is(.dark *){--tw-text-opacity:1;color:rgb(249 203 203 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-gold-400:is(.dark *){--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:text-amber-200\/65:is(.dark *){color:rgb(253 230 138 / 0.65)}.dark\:text-amber-200\/75:is(.dark *){color:rgb(253 230 138 / 0.75)}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-cranberry-900\/35:hover:is(.dark *){background-color:rgb(94 19 20 / 0.35)}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-52{width:13rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pl-0{padding-left:0px}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:inline{display:inline}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}</style></head>
+<body class="bg-cream-50 text-stone-800 dark:bg-cranberry-950 dark:text-amber-50 min-h-screen flex flex-col transition-colors">
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-cranberry-900 via-cranberry-800 to-cranberry-900 text-cream-50 border-b-2 border-gold-500/60 sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cranberry-600 to-cranberry-900 border-2 border-gold-400/80 flex items-center justify-center shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scroll-text" aria-hidden="true" class="lucide lucide-scroll-text w-5 h-5 text-gold-400"><path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg>
+        </div>
+        <div>
+          <h1 class="font-festive text-2xl sm:text-3xl font-bold tracking-wide text-cream-50 leading-none">
+            Santa's <span class="text-gold-400">List</span>
+          </h1>
+          <p class="text-[10px] text-amber-200/85 tracking-widest uppercase mt-0.5 hidden sm:block">North Pole Gift &amp; Budget Ledger</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="downloadAppFile()" title="Download index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-cranberry-950/60 hover:bg-cranberry-950 text-cream-100 border border-gold-500/30 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" aria-hidden="true" class="lucide lucide-file-code w-3.5 h-3.5 text-gold-400"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>
+          <span class="hidden sm:inline">Save HTML</span>
+        </button>
+        <button onclick="exportToCSV()" title="Export CSV" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-cranberry-950/60 hover:bg-cranberry-950 text-cream-100 border border-gold-500/30 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-3.5 h-3.5 text-gold-400"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+          <span class="hidden md:inline">CSV</span>
+        </button>
+        <button onclick="window.print()" title="Print" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-cranberry-950/60 hover:bg-cranberry-950 text-cream-100 border border-gold-500/30 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="printer" aria-hidden="true" class="lucide lucide-printer w-3.5 h-3.5 text-amber-200"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
+        </button>
+        <button onclick="openResetModal()" title="Reset / Clear" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-cranberry-950/60 hover:bg-cranberry-700 text-cream-100 border border-gold-500/30 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw w-3.5 h-3.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        </button>
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-xl bg-cranberry-950/60 hover:bg-cranberry-950 text-cream-100 border border-gold-500/30 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" id="theme-icon" class="lucide lucide-sun w-4 h-4 text-gold-400"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="hidden print-only border-b-2 border-cranberry-800 pb-3 mb-4">
+      <h1 class="font-festive text-3xl font-bold text-cranberry-900">Santa's Official Shopping List</h1>
+      <p class="text-xs text-stone-500" id="print-summary-line">Planned: $680.45 / Budget: $850.00 (9 gifts)</p>
+    </div>
+
+    <!-- Dashboard -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl p-5 border-2 border-cream-200 dark:border-cranberry-800/80 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-cranberry-800 dark:text-amber-200/80">Sleigh Budget</span>
+          <button onclick="startEditingBudget()" class="no-print text-xs font-medium text-cranberry-700 dark:text-gold-400 hover:underline cursor-pointer">Edit</button>
+        </div>
+        <div class="mt-2">
+          <div id="budget-display-wrap" onclick="startEditingBudget()" class="cursor-pointer">
+            <span id="stat-total-budget" class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-amber-50">$850.00</span>
+          </div>
+          <form id="budget-edit-form" onsubmit="saveBudget(event)" class="hidden flex items-center gap-1.5 mt-1 no-print">
+            <input type="number" id="budget-input" step="0.01" min="0" required="" class="w-full px-3 py-1.5 text-base font-bold rounded-xl border border-cranberry-600 bg-white dark:bg-cranberry-950 text-stone-900 dark:text-white">
+            <button type="submit" class="p-2 rounded-xl bg-cranberry-700 text-white cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-4 h-4"><path d="M20 6 9 17l-5-5"></path></svg></button>
+            <button type="button" onclick="cancelEditingBudget()" class="p-2 rounded-xl bg-cream-200 dark:bg-cranberry-800 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+          </form>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-amber-200/70 mt-2">Click amount to adjust limit</p>
+      </div>
+
+      <div class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl p-5 border-2 border-cream-200 dark:border-cranberry-800/80 flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-cranberry-800 dark:text-amber-200/80">Total Planned / Spent</span>
+        <div class="mt-2">
+          <div id="stat-total-spent" class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-amber-50">$680.45</div>
+          <p id="stat-purchased-spent" class="text-xs text-stone-500 dark:text-amber-200/70 mt-1">$589.45 already purchased</p>
+        </div>
+        <div class="w-full bg-cream-200 dark:bg-cranberry-950 h-1.5 rounded-full overflow-hidden mt-3">
+          <div id="budget-progress-bar" class="bg-pine-700 h-full rounded-full transition-all" style="width: 80.0529%;"></div>
+        </div>
+      </div>
+
+      <div class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl p-5 border-2 border-cream-200 dark:border-cranberry-800/80 flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-cranberry-800 dark:text-amber-200/80">Remaining Budget</span>
+        <div class="mt-2">
+          <div id="stat-remaining-budget" class="text-2xl sm:text-3xl font-bold text-pine-700 dark:text-emerald-400">$169.55</div>
+          <p id="stat-budget-status-text" class="text-xs text-stone-500 dark:text-amber-200/70 mt-1">On track within budget</p>
+        </div>
+        <div class="text-[11px] text-stone-500 dark:text-amber-200/60 mt-2" id="stat-avg-per-person">Avg $170.11 / recipient</div>
+      </div>
+
+      <div class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl p-5 border-2 border-cream-200 dark:border-cranberry-800/80 flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-cranberry-800 dark:text-amber-200/80">Workshop Progress</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <div><span id="stat-total-gifts" class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-amber-50">9</span> <span class="text-xs text-stone-500">on list</span></div>
+          <span id="stat-completion-pct" class="text-sm font-bold text-cranberry-700 dark:text-gold-400">67%</span>
+        </div>
+        <div class="mt-3 space-y-1">
+          <div class="w-full bg-cream-200 dark:bg-cranberry-950 h-1.5 rounded-full overflow-hidden flex">
+            <div id="gifts-wrapped-bar" class="bg-cranberry-700 dark:bg-gold-500 h-full" style="width: 22.2222%;"></div>
+            <div id="gifts-bought-bar" class="bg-pine-600 h-full" style="width: 44.4444%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-stone-500 dark:text-amber-200/70">
+            <span id="stat-bought-count">6 bought</span>
+            <span id="stat-wrapped-count">2 wrapped</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl p-4 border-2 border-cream-200 dark:border-cranberry-800/80 space-y-3.5 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+          <div class="relative flex-1 max-w-md">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input type="text" id="search-input" oninput="handleFilterChange()" placeholder="Search gifts, recipients, stores..." class="w-full pl-10 pr-8 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-950 border border-cream-200 dark:border-cranberry-800 text-stone-800 dark:text-amber-50 focus:outline-none focus:ring-2 focus:ring-cranberry-600">
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x-circle" aria-hidden="true" class="lucide lucide-x-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg></button>
+          </div>
+          <select id="recipient-filter" onchange="handleFilterChange()" class="sm:w-52 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-950 border border-cream-200 dark:border-cranberry-800 text-stone-800 dark:text-amber-50 cursor-pointer"><option value="ALL">All Recipients (4)</option><option value="__UNASSIGNED__">Unassigned Pool (1)</option><option value="rec-jean-williams">Jean Williams (Mom)</option><option value="rec-david-chen">David Chen (Partner)</option><option value="rec-claire-miller">Claire Miller (Best Friend)</option><option value="rec-marcus-vance">Marcus Vance (Coworker (Secret Santa))</option></select>
+        </div>
+
+        <button onclick="openRecipientModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-cranberry-700 hover:bg-cranberry-600 text-white border border-gold-500/40 shadow-sm cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-plus" aria-hidden="true" class="lucide lucide-user-plus w-4 h-4 text-gold-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg>
+          <span>Add to Santa's List</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pt-2 border-t border-cream-200/80 dark:border-cranberry-800/80" id="status-filter-pills">
+        <button data-status="ALL" onclick="setStatusFilter('ALL')" class="status-pill active px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">All Gifts</button>
+        <button data-status="NEED_TO_BUY" onclick="setStatusFilter('NEED_TO_BUY')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Need to Buy</button>
+        <button data-status="NEED_TO_WRAP" onclick="setStatusFilter('NEED_TO_WRAP')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Need to Wrap</button>
+        <button data-status="HAS_LINK" onclick="setStatusFilter('HAS_LINK')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Has Link</button>
+        <button data-status="HAS_PHOTO" onclick="setStatusFilter('HAS_PHOTO')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Has Photo</button>
+        <div class="h-4 w-px bg-cream-200 dark:bg-cranberry-800 mx-1 shrink-0"></div>
+        <button data-status="Idea" onclick="setStatusFilter('Idea')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Idea</button>
+        <button data-status="Purchased" onclick="setStatusFilter('Purchased')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Purchased</button>
+        <button data-status="Ordered" onclick="setStatusFilter('Ordered')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Ordered</button>
+        <button data-status="Shipped" onclick="setStatusFilter('Shipped')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Shipped</button>
+        <button data-status="Delivered" onclick="setStatusFilter('Delivered')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Delivered</button>
+        <button data-status="Wrapped" onclick="setStatusFilter('Wrapped')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer">Wrapped</button>
+      </div>
+    </section>
+
+    <section id="recipients-container" class="space-y-5"></section>
+  </main>
+
+  <footer class="border-t border-cream-200 dark:border-cranberry-900 py-4 text-center text-xs text-stone-500 dark:text-amber-200/60 no-print">
+    Santa's List • Checked twice &amp; saved automatically in your browser.
+  </footer>
+
+  <!-- MODAL: Add / Edit Recipient -->
+  <div id="recipient-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 no-print">
+    <div class="bg-cream-50 dark:bg-cranberry-950 rounded-2xl max-w-md w-full border-2 border-gold-500/50 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-cranberry-900 to-cranberry-800 text-cream-50 flex items-center justify-between">
+        <h2 id="recipient-modal-title" class="font-festive text-2xl font-bold">Add to Santa's List</h2>
+        <button onclick="closeModal('recipient-modal')" class="text-amber-200 hover:text-white cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <form onsubmit="saveRecipient(event)" class="p-5 space-y-4">
+        <input type="hidden" id="recipient-id">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Name *</label>
+          <input type="text" id="recipient-name" required="" placeholder="e.g., Jean Williams" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Relationship</label>
+            <input type="text" id="recipient-relation" placeholder="e.g., Mom, Sister" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Target Budget ($)</label>
+            <input type="number" id="recipient-target-budget" step="0.01" min="0" placeholder="150.00" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-cream-200 dark:border-cranberry-800">
+          <button type="button" onclick="closeModal('recipient-modal')" class="px-4 py-2 rounded-xl text-sm text-stone-600 dark:text-amber-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-cranberry-700 text-white cursor-pointer">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Gift (with Photo & Status) -->
+  <div id="gift-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-stone-950/65 no-print hidden">
+    <div class="bg-cream-50 dark:bg-cranberry-950 rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col border-2 border-gold-500/50 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-cranberry-900 to-cranberry-800 text-cream-50 flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="gift-modal-title" class="font-festive text-2xl font-bold">Edit Gift</h2>
+          <p id="gift-modal-subtitle" class="text-xs text-amber-200">For Unassigned Gift Pool</p>
+        </div>
+        <button onclick="closeModal('gift-modal')" class="text-amber-200 hover:text-white cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <form onsubmit="saveGift(event)" class="p-5 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="gift-recipient-id" value="__UNASSIGNED__">
+        <input type="hidden" id="gift-id" value="gift-unassigned-1">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Gift Name *</label>
+          <input type="text" id="gift-name" required="" placeholder="e.g., Cashmere Sweater" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Price ($)</label>
+            <input type="number" id="gift-price" step="0.01" min="0" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Status</label>
+            <select id="gift-status" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white cursor-pointer">
+              <option value="Idea">Idea</option>
+              <option value="Purchased">Purchased (In-Store)</option>
+              <option value="Ordered">Ordered (Online)</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Wrapped">Wrapped</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Store / Retailer</label>
+            <input type="text" id="gift-store" placeholder="e.g., Target, Nordstrom" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Product Link (URL)</label>
+            <input type="text" id="gift-link" placeholder="https://amazon.com/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white">
+          </div>
+        </div>
+
+        <!-- Photo Picker -->
+        <div>
+          <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Gift Photo</label>
+          <input type="file" id="gift-photo-input" accept="image/*" onchange="handleGiftPhotoSelect(event)" class="hidden">
+          <div id="gift-photo-empty" onclick="document.getElementById('gift-photo-input').click()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-cream-200 dark:border-cranberry-800 bg-white/80 dark:bg-cranberry-900/30 text-xs font-medium cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" aria-hidden="true" class="lucide lucide-camera w-4 h-4 text-cranberry-700 dark:text-gold-400"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+            <span>Snap photo or choose from gallery</span>
+          </div>
+          <div id="gift-photo-preview-wrap" class="hidden items-center justify-between gap-3 p-2 rounded-xl border border-cream-200 dark:border-cranberry-800 bg-white dark:bg-cranberry-900/40">
+            <div class="flex items-center gap-2.5">
+              <img id="gift-photo-preview-img" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover">
+              <span class="text-xs font-medium">Photo attached</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="document.getElementById('gift-photo-input').click()" class="px-2.5 py-1 rounded-lg text-xs bg-cream-100 dark:bg-cranberry-800 cursor-pointer">Change</button>
+              <button type="button" onclick="updateModalPhotoUI('')" class="px-2.5 py-1 rounded-lg text-xs text-cranberry-700 dark:text-rose-400 cursor-pointer">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-cranberry-900 dark:text-amber-200 mb-1">Notes</label>
+          <textarea id="gift-notes" rows="2" placeholder="Sizes, colors, gift receipt..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-cranberry-900/50 border border-cream-200 dark:border-cranberry-800 text-stone-900 dark:text-white"></textarea>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-cream-200 dark:border-cranberry-800">
+          <button type="button" onclick="closeModal('gift-modal')" class="px-4 py-2 rounded-xl text-sm text-stone-600 dark:text-amber-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-cranberry-700 text-white cursor-pointer">Save Gift</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset / Confirm Delete -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 no-print">
+    <div class="bg-cream-50 dark:bg-cranberry-950 rounded-2xl max-w-md w-full border-2 border-gold-500/50 shadow-2xl p-5 space-y-4">
+      <h3 id="confirm-modal-title" class="font-serif text-lg font-bold text-stone-900 dark:text-white">Manage Data</h3>
+      <p id="confirm-modal-desc" class="text-sm text-stone-600 dark:text-amber-100/80"></p>
+      <div id="reset-options-container" class="space-y-2">
+        <button onclick="restoreSampleData()" class="w-full px-4 py-2.5 rounded-xl border border-cream-200 dark:border-cranberry-800 bg-white dark:bg-cranberry-900/40 text-left text-sm font-semibold cursor-pointer">Restore Sample List</button>
+        <button onclick="clearAllData()" class="w-full px-4 py-2.5 rounded-xl border border-cranberry-200 dark:border-cranberry-800 bg-cranberry-50/70 dark:bg-cranberry-900/20 text-left text-sm font-semibold text-cranberry-700 dark:text-cranberry-200 cursor-pointer">Clear Everything (Empty Scroll)</button>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-cream-200 dark:border-cranberry-800">
+        <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl text-xs font-medium text-stone-600 dark:text-amber-100 cursor-pointer">Cancel</button>
+        <button id="confirm-delete-btn" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-cranberry-700 text-white cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Image Lightbox -->
+  <div id="photo-modal" onclick="closeModal('photo-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/85 no-print">
+    <img id="photo-modal-img" src="" alt="Gift" class="max-h-[85vh] max-w-[92vw] rounded-2xl border-2 border-gold-500/70 shadow-2xl">
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'santas_list_data_v1';
+    const THEME_KEY = 'santas_list_theme_v1';
+    const UNASSIGNED_ID = '__UNASSIGNED__';
+    const STATUS_ORDER = ['Idea', 'Purchased', 'Ordered', 'Shipped', 'Delivered', 'Wrapped'];
+    const BOUGHT_STATUSES = ['Purchased', 'Ordered', 'Shipped', 'Delivered', 'Wrapped'];
+    const NEED_TO_WRAP_STATUSES = ['Purchased', 'Ordered', 'Shipped', 'Delivered'];
+    const STATUS_STYLES = {
+      Idea: 'bg-cream-100 text-stone-700 border-cream-200 dark:bg-cranberry-900/80 dark:text-amber-100 dark:border-cranberry-700',
+      Purchased: 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700/80',
+      Ordered: 'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700/70',
+      Shipped: 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60',
+      Delivered: 'bg-pine-50 text-pine-800 border-pine-200 dark:bg-pine-950/70 dark:text-emerald-300 dark:border-pine-700/70',
+      Wrapped: 'bg-cranberry-800 text-gold-400 border-gold-500/60 dark:bg-gold-500/20 dark:text-gold-400 dark:border-gold-500/50'
+    };
+
+    let currentModalPhotoData = '';
+    let appState = { totalBudget: 850, unassignedCollapsed: false, unassignedGifts: [], recipients: [] };
+    let filterState = { search: '', recipientId: 'ALL', status: 'ALL' };
+
+    function getSampleData() {
+      return {
+        totalBudget: 850,
+        unassignedCollapsed: false,
+        unassignedGifts: [
+          { id: 'g-u1', name: 'Luxury Hot Cocoa & Marshmallow Gift Tin', price: 32, store: 'Williams Sonoma', link: 'https://www.williams-sonoma.com', photo: '', status: 'Idea', notes: 'Great backup gift — decide recipient later' }
+        ],
+        recipients: [
+          {
+            id: 'rec-jean', name: 'Jean Williams', relation: 'Mom', targetBudget: 250, collapsed: false,
+            gifts: [
+              { id: 'g-1', name: 'Cashmere Crewneck Cardigan', price: 128, store: 'Nordstrom', link: 'https://www.nordstrom.com', photo: '', status: 'Wrapped', notes: 'Size Medium, Deep Pine' },
+              { id: 'g-2', name: 'Ember Smart Mug 2', price: 99.95, store: 'Williams Sonoma', link: '', photo: '', status: 'Purchased', notes: 'Bought in-store, needs wrapping' },
+              { id: 'g-3', name: 'Herbal Tea Sampler', price: 24, store: 'Harney & Sons', link: '', photo: '', status: 'Idea', notes: 'Chamomile & Peppermint' }
+            ]
+          },
+          {
+            id: 'rec-david', name: 'David Chen', relation: 'Partner', targetBudget: 300, collapsed: false,
+            gifts: [
+              { id: 'g-4', name: 'Noise-Canceling Headphones', price: 249, store: 'Best Buy', link: 'https://www.bestbuy.com', photo: '', status: 'Shipped', notes: 'Midnight Blue' },
+              { id: 'g-5', name: 'Wool Boot Socks (3-Pack)', price: 36, store: 'REI', link: '', photo: '', status: 'Purchased', notes: 'Bought in-store, Size Large' }
+            ]
+          }
+        ]
+      };
+    }
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmt = n => { const v = parseFloat(n) || 0; return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const genId = p => `${p}-${Date.now()}-${Math.random().toString(36).slice(2,6)}`;
+    const normUrl = r => { const t = String(r || '').trim(); if (!t) return ''; if (/^https?:\/\//i.test(t)) return t; return /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(t) ? 'https://' + t : ''; };
+    const giftUrl = g => normUrl(g.link) || normUrl(g.store);
+    const domainOf = u => { try { return new URL(u).hostname.replace(/^www\./i, ''); } catch { return u; } };
+
+    function showToast(msg, err = false) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium ${err ? 'bg-cranberry-800 border-cranberry-500 text-white' : 'bg-cranberry-900 border-gold-500/60 text-cream-50'}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); if (window.lucide) lucide.createIcons(); }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          appState = { totalBudget: Number(p.totalBudget) || 850, unassignedCollapsed: !!p.unassignedCollapsed, unassignedGifts: p.unassignedGifts || [], recipients: p.recipients || [] };
+          return;
+        }
+      } catch {}
+      appState = getSampleData();
+      saveState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+      catch { showToast('Storage full — try removing a photo', true); }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const dark = saved ? saved === 'dark' : window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon')?.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+    }
+
+    function toggleTheme() {
+      const dark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      document.getElementById('theme-icon')?.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function startEditingBudget() {
+      document.getElementById('budget-display-wrap').classList.add('hidden');
+      document.getElementById('budget-edit-form').classList.remove('hidden');
+      const inp = document.getElementById('budget-input');
+      inp.value = appState.totalBudget.toFixed(2);
+      inp.focus();
+    }
+
+    function cancelEditingBudget() {
+      document.getElementById('budget-display-wrap').classList.remove('hidden');
+      document.getElementById('budget-edit-form').classList.add('hidden');
+    }
+
+    function saveBudget(e) {
+      e.preventDefault();
+      const v = parseFloat(document.getElementById('budget-input').value);
+      if (!isNaN(v) && v >= 0) { appState.totalBudget = v; saveState(); renderAll(); showToast('Sleigh budget updated'); }
+      cancelEditingBudget();
+    }
+
+    function updateDashboardStats() {
+      const all = [...appState.unassignedGifts, ...appState.recipients.flatMap(r => r.gifts || [])];
+      const planned = all.reduce((s, g) => s + (parseFloat(g.price) || 0), 0);
+      const purchased = all.filter(g => BOUGHT_STATUSES.includes(g.status)).reduce((s, g) => s + (parseFloat(g.price) || 0), 0);
+      const rem = appState.totalBudget - planned;
+      const wrapped = all.filter(g => g.status === 'Wrapped').length;
+      const boughtOnly = all.filter(g => NEED_TO_WRAP_STATUSES.includes(g.status)).length;
+      const done = wrapped + boughtOnly;
+
+      document.getElementById('stat-total-budget').textContent = fmt(appState.totalBudget);
+      document.getElementById('stat-total-spent').textContent = fmt(planned);
+      document.getElementById('stat-purchased-spent').textContent = `${fmt(purchased)} already purchased`;
+      document.getElementById('budget-progress-bar').style.width = `${appState.totalBudget > 0 ? Math.min(100, (planned / appState.totalBudget) * 100) : 0}%`;
+
+      const remEl = document.getElementById('stat-remaining-budget');
+      remEl.textContent = fmt(rem);
+      remEl.className = `text-2xl sm:text-3xl font-bold ${rem < 0 ? 'text-cranberry-600 dark:text-rose-400' : 'text-pine-700 dark:text-emerald-400'}`;
+      document.getElementById('stat-budget-status-text').textContent = rem < 0 ? `${fmt(Math.abs(rem))} over budget` : 'On track within budget';
+      document.getElementById('stat-avg-per-person').textContent = `Avg ${fmt(appState.recipients.length ? planned / appState.recipients.length : 0)} / recipient`;
+
+      document.getElementById('stat-total-gifts').textContent = all.length;
+      document.getElementById('stat-completion-pct').textContent = `${all.length ? Math.round((done / all.length) * 100) : 0}%`;
+      document.getElementById('stat-bought-count').textContent = `${done} bought`;
+      document.getElementById('stat-wrapped-count').textContent = `${wrapped} wrapped`;
+      document.getElementById('gifts-wrapped-bar').style.width = `${all.length ? (wrapped / all.length) * 100 : 0}%`;
+      document.getElementById('gifts-bought-bar').style.width = `${all.length ? (boughtOnly / all.length) * 100 : 0}%`;
+      document.getElementById('print-summary-line').textContent = `Planned: ${fmt(planned)} / Budget: ${fmt(appState.totalBudget)} (${all.length} gifts)`;
+    }
+
+    function updateRecipientDropdown() {
+      const sel = document.getElementById('recipient-filter');
+      const cur = filterState.recipientId;
+      let html = `<option value="ALL">All Recipients (${appState.recipients.length})</option>`;
+      if (appState.unassignedGifts.length) html += `<option value="${UNASSIGNED_ID}">Unassigned Pool (${appState.unassignedGifts.length})</option>`;
+      appState.recipients.forEach(r => html += `<option value="${esc(r.id)}">${esc(r.relation ? `${r.name} (${r.relation})` : r.name)}</option>`);
+      sel.innerHTML = html;
+      sel.value = [...sel.options].some(o => o.value === cur) ? cur : 'ALL';
+      filterState.recipientId = sel.value;
+    }
+
+    function handleFilterChange() {
+      filterState.search = document.getElementById('search-input').value.trim().toLowerCase();
+      filterState.recipientId = document.getElementById('recipient-filter').value;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !filterState.search);
+      renderRecipientsList();
+    }
+
+    function clearSearch() { document.getElementById('search-input').value = ''; handleFilterChange(); }
+
+    function setStatusFilter(s) {
+      filterState.status = s;
+      document.querySelectorAll('#status-filter-pills .status-pill').forEach(b => b.classList.toggle('active', b.dataset.status === s));
+      renderRecipientsList();
+    }
+
+    function matches(g, recName = '') {
+      const st = filterState.status;
+      if (st === 'NEED_TO_BUY' && g.status !== 'Idea') return false;
+      if (st === 'NEED_TO_WRAP' && !NEED_TO_WRAP_STATUSES.includes(g.status)) return false;
+      if (st === 'HAS_LINK' && !giftUrl(g)) return false;
+      if (st === 'HAS_PHOTO' && !g.photo) return false;
+      if (!['ALL','NEED_TO_BUY','NEED_TO_WRAP','HAS_LINK','HAS_PHOTO'].includes(st) && g.status !== st) return false;
+      if (filterState.search) {
+        const hay = [g.name, g.store, g.link, g.notes, g.status, recName].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(filterState.search)) return false;
+      }
+      return true;
+    }
+
+    function renderGiftRow(g, ownerId, isUnassigned = false) {
+      const url = giftUrl(g);
+      const isDone = g.status === 'Wrapped';
+      const isInStore = g.status === 'Purchased';
+      const isBought = BOUGHT_STATUSES.includes(g.status);
+      const checkCls = isDone ? 'bg-cranberry-700 border-gold-500 text-gold-400' : isInStore ? 'bg-emerald-600 border-emerald-600 text-white' : isBought ? 'bg-pine-700 border-pine-700 text-white' : 'border-stone-300 dark:border-cranberry-700';
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-cream-100/65 dark:hover:bg-cranberry-900/35">
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <button onclick="advanceGiftStatus('${esc(ownerId)}','${esc(g.id)}')" class="no-print mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 cursor-pointer ${checkCls}">
+              ${isBought ? `<i data-lucide="${isInStore ? 'shopping-bag' : 'check'}" class="w-3 h-3"></i>` : ''}
+            </button>
+            ${g.photo ? `<img src="${g.photo}" onclick="viewPhoto('${g.photo}')" alt="${esc(g.name)}" class="w-11 h-11 rounded-xl object-cover border border-gold-500/60 shrink-0 cursor-pointer" />` : ''}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold text-sm ${isDone ? 'line-through text-stone-400' : 'text-stone-900 dark:text-amber-50'}">${esc(g.name)}</span>
+                ${isInStore ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">In-Store</span>` : ''}
+                ${g.store && !normUrl(g.store) ? `<span class="text-xs text-stone-500 dark:text-amber-200/70">&bull; ${esc(g.store)}</span>` : ''}
+                ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/70 dark:text-sky-300"><i data-lucide="external-link" class="w-3 h-3"></i>${esc(domainOf(url))}</a>` : ''}
+              </div>
+              ${g.notes ? `<p class="text-xs text-stone-500 dark:text-amber-200/65 mt-0.5">${esc(g.notes)}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-8 sm:pl-0 shrink-0">
+            ${isUnassigned ? `<select onchange="assignUnassignedGift('${esc(g.id)}',this.value)" class="no-print text-xs px-2 py-1 rounded-xl bg-amber-50 dark:bg-cranberry-900 border border-gold-500/60 cursor-pointer"><option value="">Assign to...</option>${appState.recipients.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select>` : ''}
+            <span class="font-bold text-sm tabular-nums">${fmt(g.price)}</span>
+            <select onchange="updateGiftStatus('${esc(ownerId)}','${esc(g.id)}',this.value)" class="text-xs font-semibold px-2.5 py-1 rounded-xl border cursor-pointer ${STATUS_STYLES[g.status] || STATUS_STYLES.Idea}">
+              ${STATUS_ORDER.map(s => `<option value="${s}" ${g.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <div class="flex items-center gap-1 no-print">
+              <button onclick="openGiftModal('${esc(ownerId)}','${esc(g.id)}')" class="p-1.5 text-stone-400 hover:text-cranberry-700 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button onclick="confirmDeleteGift('${esc(ownerId)}','${esc(g.id)}')" class="p-1.5 text-stone-400 hover:text-cranberry-700 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderRecipientsList() {
+      const container = document.getElementById('recipients-container');
+      const filtering = Boolean(filterState.search) || filterState.status !== 'ALL' || filterState.recipientId !== 'ALL';
+      let html = '';
+
+      if (filterState.recipientId === 'ALL' || filterState.recipientId === UNASSIGNED_ID) {
+        const list = appState.unassignedGifts.filter(g => matches(g, 'Unassigned'));
+        if (!filtering || list.length || filterState.recipientId === UNASSIGNED_ID) {
+          const total = appState.unassignedGifts.reduce((s, g) => s + (parseFloat(g.price) || 0), 0);
+          html += `
+            <article class="recipient-card parchment-card bg-cream-50/95 dark:bg-cranberry-900/45 rounded-2xl border-2 border-dashed border-gold-500/70 overflow-hidden">
+              <div class="px-5 py-3.5 bg-amber-100/60 dark:bg-cranberry-900/80 border-b border-gold-500/30 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <button onclick="appState.unassignedCollapsed=!appState.unassignedCollapsed;saveState();renderRecipientsList()" class="no-print p-1 cursor-pointer"><i data-lucide="${appState.unassignedCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-4 h-4"></i></button>
+                  <div>
+                    <h2 class="font-serif text-lg font-bold text-cranberry-950 dark:text-amber-50">Unassigned Gift Pool <span class="text-xs font-sans font-normal text-amber-800 dark:text-gold-400">(Decide Later)</span></h2>
+                    <p class="text-xs text-stone-600 dark:text-amber-200/70">${appState.unassignedGifts.length} item(s) &bull; Total: <strong>${fmt(total)}</strong></p>
+                  </div>
+                </div>
+                <button onclick="openGiftModal('${UNASSIGNED_ID}')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-cranberry-700 text-white cursor-pointer"><i data-lucide="plus" class="w-3.5 h-3.5 text-gold-400"></i>Add Unassigned Gift</button>
+              </div>
+              ${appState.unassignedCollapsed ? '' : `<div class="divide-y divide-cream-200/80 dark:divide-cranberry-800/70">${list.length ? list.map(g => renderGiftRow(g, UNASSIGNED_ID, true)).join('') : '<p class="px-5 py-5 text-center text-xs text-stone-500">No unassigned gifts yet.</p>'}</div>`}
+            </article>`;
+        }
+      }
+
+      appState.recipients.filter(r => filterState.recipientId === 'ALL' || r.id === filterState.recipientId).forEach(r => {
+        const allG = r.gifts || [];
+        const list = allG.filter(g => matches(g, `${r.name} ${r.relation || ''}`));
+        if ((filterState.search || filterState.status !== 'ALL') && !list.length && filterState.recipientId === 'ALL') return;
+        const total = allG.reduce((s, g) => s + (parseFloat(g.price) || 0), 0);
+        const wrapped = allG.filter(g => g.status === 'Wrapped').length;
+        const over = r.targetBudget > 0 && total > r.targetBudget;
+
+        html += `
+          <article class="recipient-card parchment-card bg-cream-50/95 dark:bg-cranberry-900/50 rounded-2xl border-2 border-cream-200 dark:border-cranberry-800/80 overflow-hidden">
+            <div class="px-5 py-3.5 bg-cream-100/85 dark:bg-cranberry-950/75 border-b border-cream-200 dark:border-cranberry-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <button onclick="toggleRecCollapse('${esc(r.id)}')" class="no-print p-1 cursor-pointer"><i data-lucide="${r.collapsed ? 'chevron-right' : 'chevron-down'}" class="w-4 h-4"></i></button>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="font-serif text-lg font-bold">${esc(r.name)}</h2>
+                    ${r.relation ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-cranberry-50 text-cranberry-800 border border-cranberry-200 dark:bg-cranberry-800 dark:text-amber-200">${esc(r.relation)}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-stone-600 dark:text-amber-200/75 mt-0.5">
+                    Total: <strong class="${over ? 'text-cranberry-700 dark:text-rose-400' : ''}">${fmt(total)}</strong>${r.targetBudget > 0 ? ` / ${fmt(r.targetBudget)} target` : ''} &bull; ${wrapped}/${allG.length} wrapped
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 no-print">
+                <button onclick="openGiftModal('${esc(r.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white cursor-pointer"><i data-lucide="gift" class="w-3.5 h-3.5"></i>Add Gift</button>
+                <button onclick="openRecipientModal('${esc(r.id)}')" class="p-2 text-stone-500 hover:text-cranberry-700 cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button onclick="confirmDeleteRecipient('${esc(r.id)}')" class="p-2 text-stone-500 hover:text-cranberry-700 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            ${r.collapsed ? '' : `<div class="divide-y divide-cream-200/80 dark:divide-cranberry-800/70">${list.length ? list.map(g => renderGiftRow(g, r.id)).join('') : '<p class="px-5 py-6 text-center text-xs text-stone-500">No gifts listed yet.</p>'}</div>`}
+          </article>`;
+      });
+
+      container.innerHTML = html || `<div class="parchment-card bg-cream-50/95 dark:bg-cranberry-900/45 rounded-2xl p-8 text-center text-sm text-stone-500">No matching entries on Santa's List.</div>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll() { updateDashboardStats(); updateRecipientDropdown(); renderRecipientsList(); }
+    function toggleRecCollapse(id) { const r = appState.recipients.find(x => x.id === id); if (r) { r.collapsed = !r.collapsed; saveState(); renderRecipientsList(); } }
+
+    function openRecipientModal(id = '') {
+      const r = id ? appState.recipients.find(x => x.id === id) : null;
+      document.getElementById('recipient-modal-title').textContent = r ? 'Edit Recipient' : "Add to Santa's List";
+      document.getElementById('recipient-id').value = r ? r.id : '';
+      document.getElementById('recipient-name').value = r ? r.name : '';
+      document.getElementById('recipient-relation').value = r?.relation || '';
+      document.getElementById('recipient-target-budget').value = r?.targetBudget > 0 ? r.targetBudget.toFixed(2) : '';
+      openModal('recipient-modal');
+    }
+
+    function saveRecipient(e) {
+      e.preventDefault();
+      const id = document.getElementById('recipient-id').value;
+      const name = document.getElementById('recipient-name').value.trim();
+      const relation = document.getElementById('recipient-relation').value.trim();
+      const tb = parseFloat(document.getElementById('recipient-target-budget').value);
+      const targetBudget = !isNaN(tb) && tb > 0 ? tb : null;
+      if (!name) return;
+      if (id) {
+        const r = appState.recipients.find(x => x.id === id);
+        if (r) Object.assign(r, { name, relation, targetBudget });
+      } else {
+        appState.recipients.push({ id: genId('rec'), name, relation, targetBudget, collapsed: false, gifts: [] });
+      }
+      saveState(); closeModal('recipient-modal'); renderAll(); showToast(`Saved ${name}`);
+    }
+
+    function getContainer(ownerId) {
+      if (ownerId === UNASSIGNED_ID) return { list: appState.unassignedGifts, label: 'Unassigned Gift Pool' };
+      const r = appState.recipients.find(x => x.id === ownerId);
+      return r ? { list: r.gifts || (r.gifts = []), label: r.name } : null;
+    }
+
+    function updateModalPhotoUI(data) {
+      currentModalPhotoData = data || '';
+      document.getElementById('gift-photo-empty').classList.toggle('hidden', !!data);
+      const wrap = document.getElementById('gift-photo-preview-wrap');
+      wrap.classList.toggle('hidden', !data);
+      wrap.classList.toggle('flex', !!data);
+      document.getElementById('gift-photo-preview-img').src = data || '';
+    }
+
+    function handleGiftPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 560;
+          let { width: w, height: h } = img;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          updateModalPhotoUI(c.toDataURL('image/jpeg', 0.7));
+          showToast('Photo attached');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function viewPhoto(src) {
+      document.getElementById('photo-modal-img').src = src;
+      openModal('photo-modal');
+    }
+
+    function openGiftModal(ownerId, giftId = '') {
+      const c = getContainer(ownerId);
+      if (!c) return;
+      const g = giftId ? c.list.find(x => x.id === giftId) : null;
+      document.getElementById('gift-recipient-id').value = ownerId;
+      document.getElementById('gift-id').value = giftId;
+      document.getElementById('gift-modal-title').textContent = g ? 'Edit Gift' : 'Add Gift';
+      document.getElementById('gift-modal-subtitle').textContent = `For ${c.label}`;
+      document.getElementById('gift-name').value = g?.name || '';
+      document.getElementById('gift-price').value = g?.price ? parseFloat(g.price).toFixed(2) : '';
+      document.getElementById('gift-status').value = g?.status || 'Idea';
+      document.getElementById('gift-store').value = g?.store || '';
+      document.getElementById('gift-link').value = g?.link || '';
+      document.getElementById('gift-notes').value = g?.notes || '';
+      updateModalPhotoUI(g?.photo || '');
+      openModal('gift-modal');
+    }
+
+    function saveGift(e) {
+      e.preventDefault();
+      const ownerId = document.getElementById('gift-recipient-id').value;
+      const giftId = document.getElementById('gift-id').value;
+      const c = getContainer(ownerId);
+      if (!c) return;
+      const name = document.getElementById('gift-name').value.trim();
+      if (!name) return;
+      const rawLink = document.getElementById('gift-link').value.trim();
+      const payload = {
+        name,
+        price: Math.max(0, parseFloat(document.getElementById('gift-price').value) || 0),
+        status: document.getElementById('gift-status').value || 'Idea',
+        store: document.getElementById('gift-store').value.trim(),
+        link: normUrl(rawLink) || rawLink,
+        photo: currentModalPhotoData || '',
+        notes: document.getElementById('gift-notes').value.trim()
+      };
+      if (giftId) {
+        const ex = c.list.find(x => x.id === giftId);
+        if (ex) Object.assign(ex, payload);
+      } else {
+        c.list.push({ id: genId('gift'), ...payload });
+      }
+      saveState(); closeModal('gift-modal'); renderAll(); showToast(`Saved "${name}"`);
+    }
+
+    function updateGiftStatus(ownerId, giftId, status) {
+      const g = getContainer(ownerId)?.list.find(x => x.id === giftId);
+      if (g) { g.status = status; saveState(); renderAll(); showToast(`Marked ${status}`); }
+    }
+
+    function advanceGiftStatus(ownerId, giftId) {
+      const g = getContainer(ownerId)?.list.find(x => x.id === giftId);
+      if (!g) return;
+      const next = g.status === 'Idea' ? 'Purchased' : NEED_TO_WRAP_STATUSES.includes(g.status) ? 'Wrapped' : 'Idea';
+      updateGiftStatus(ownerId, giftId, next);
+    }
+
+    function assignUnassignedGift(giftId, recId) {
+      if (!recId) return;
+      const idx = appState.unassignedGifts.findIndex(g => g.id === giftId);
+      const rec = appState.recipients.find(r => r.id === recId);
+      if (idx === -1 || !rec) return;
+      (rec.gifts || (rec.gifts = [])).push(appState.unassignedGifts.splice(idx, 1)[0]);
+      saveState(); renderAll(); showToast(`Assigned to ${rec.name}`);
+    }
+
+    function openResetModal() {
+      document.getElementById('confirm-modal-title').textContent = "Manage Santa's List Data";
+      document.getElementById('confirm-modal-desc').textContent = 'Restore sample entries or clear everything to start fresh.';
+      document.getElementById('reset-options-container').classList.remove('hidden');
+      document.getElementById('confirm-delete-btn').classList.add('hidden');
+      openModal('confirm-modal');
+    }
+
+    function confirmDeleteRecipient(id) {
+      const r = appState.recipients.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('confirm-modal-title').textContent = `Remove ${r.name}?`;
+      document.getElementById('confirm-modal-desc').textContent = `Delete ${r.name} and their ${r.gifts.length} gift(s)?`;
+      document.getElementById('reset-options-container').classList.add('hidden');
+      const btn = document.getElementById('confirm-delete-btn');
+      btn.classList.remove('hidden');
+      btn.onclick = () => { appState.recipients = appState.recipients.filter(x => x.id !== id); saveState(); closeModal('confirm-modal'); renderAll(); };
+      openModal('confirm-modal');
+    }
+
+    function confirmDeleteGift(ownerId, giftId) {
+      const c = getContainer(ownerId);
+      const g = c?.list.find(x => x.id === giftId);
+      if (!g) return;
+      document.getElementById('confirm-modal-title').textContent = 'Delete Gift?';
+      document.getElementById('confirm-modal-desc').textContent = `Remove "${g.name}"?`;
+      document.getElementById('reset-options-container').classList.add('hidden');
+      const btn = document.getElementById('confirm-delete-btn');
+      btn.classList.remove('hidden');
+      btn.onclick = () => { c.list.splice(c.list.indexOf(g), 1); saveState(); closeModal('confirm-modal'); renderAll(); };
+      openModal('confirm-modal');
+    }
+
+    function restoreSampleData() { appState = getSampleData(); saveState(); closeModal('confirm-modal'); renderAll(); showToast('Sample list restored'); }
+    function clearAllData() { appState = { totalBudget: appState.totalBudget || 500, unassignedCollapsed: false, unassignedGifts: [], recipients: [] }; saveState(); closeModal('confirm-modal'); renderAll(); showToast('Cleared list'); }
+
+    function exportToCSV() {
+      const rows = [['Recipient', 'Relationship', 'Gift', 'Price', 'Status', 'Store', 'Link', 'Notes']];
+      appState.unassignedGifts.forEach(g => rows.push(['Unassigned Pool', '', g.name, (g.price || 0).toFixed(2), g.status, g.store || '', g.link || '', g.notes || '']));
+      appState.recipients.forEach(r => (r.gifts || []).forEach(g => rows.push([r.name, r.relation || '', g.name, (g.price || 0).toFixed(2), g.status, g.store || '', g.link || '', g.notes || ''])));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'santas-list.csv' });
+      a.click();
+      showToast('Exported CSV');
+    }
+
+    function downloadAppFile() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.classList.remove('dark'); clone.classList.add('light');
+      const rc = clone.querySelector('#recipients-container'); if (rc) rc.innerHTML = '';
+      const tc = clone.querySelector('#toast-container'); if (tc) tc.innerHTML = '';
+      ['recipient-modal', 'gift-modal', 'confirm-modal', 'photo-modal'].forEach(id => {
+        const m = clone.querySelector(`#${id}`);
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([html], { type: 'text/html' })), download: 'index.html' });
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Downloading index.html...');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { initTheme(); loadState(); renderAll(); if (window.lucide) lucide.createIcons(); });
+  </script>
+
+</body></html>
